@@ -69,3 +69,12 @@ body {
   background: #b62324; color: #fff;
   padding: 12px 16px; font-size: 0.85rem; direction: rtl;
 }
+
+/* xterm.js parks measure elements at left:-9999em; on an RTL page that
+   negative overflow is scrollable and blows up the mobile viewport.
+   Clip horizontal overflow at the root and inside the measure container. */
+html, body { overflow-x: hidden; overflow-x: clip; }
+.xterm-width-cache-measure-container {
+  position: absolute; inset-inline-start: 0; top: 0;
+  width: 1px; height: 1px; overflow: hidden;
+}
