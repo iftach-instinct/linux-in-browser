@@ -58,3 +58,6 @@ body {
   cursor: pointer; touch-action: manipulation;
 }
 #chips button:active { background: #2ea44f; color: #fff; }
+
+/* author display rules override the UA [hidden] rule; restore it */
+[hidden] { display: none !important; }
