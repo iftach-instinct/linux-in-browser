@@ -61,3 +61,11 @@ body {
 
 /* author display rules override the UA [hidden] rule; restore it */
 [hidden] { display: none !important; }
+
+.diag { font-size: 0.7rem; color: #565d66; }
+.fatal {
+  display: none;
+  position: fixed; top: 0; right: 0; left: 0; z-index: 9999;
+  background: #b62324; color: #fff;
+  padding: 12px 16px; font-size: 0.85rem; direction: rtl;
+}
