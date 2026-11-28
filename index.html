@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>לינוקס בדפדפן</title>
+<link rel="stylesheet" href="vendor/xterm/xterm.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="intro">
+    <h1>לינוקס בדפדפן</h1>
+    <p class="tagline">מחשב לינוקס אמיתי שרץ עכשיו בתוך הדפדפן שלך — בלי שרת, בלי התקנה.</p>
+    <button id="boot" type="button">▶ הפעל לינוקס</button>
+    <p class="hint" id="hint">ההורדה הראשונה היא כ־11MB; מכאן הכל רץ מקומית במכשיר.</p>
+    <p class="credit">נבנה עם <a href="https://unkernel.dev/">unkernel</a> — קרנל לינוקס שקומפל ל־WebAssembly</p>
+  </section>
+  <section id="terminal-view" hidden>
+    <div id="status" dir="rtl"></div>
+    <div id="terminal-wrap" dir="ltr">
+      <div id="terminal"></div>
+    </div>
+    <div id="chips" dir="rtl">
+      <button data-cmd="uname -a">uname -a</button>
+      <button data-cmd="ls -l /">ls -l /</button>
+      <button data-cmd="free -m">free -m</button>
+      <button data-cmd="cat /proc/cpuinfo | head -5">cpuinfo</button>
+      <button data-cmd="date">date</button>
+      <button data-cmd="echo 'שלום מלינוקס'">echo עברית</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

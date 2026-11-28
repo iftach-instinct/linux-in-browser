@@ -1,0 +1,60 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+#app { height: 100dvh; display: flex; flex-direction: column; }
+
+/* empty state: one obvious action */
+#intro {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 14px; padding: 24px; text-align: center;
+}
+#intro h1 { font-size: 1.7rem; font-weight: 700; }
+.tagline { font-size: 1rem; color: #9da7b3; max-width: 30ch; line-height: 1.5; }
+#boot {
+  margin-top: 10px;
+  font-size: 1.25rem; font-weight: 700;
+  padding: 18px 44px;
+  border: none; border-radius: 999px;
+  background: #2ea44f; color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#boot:active { transform: scale(0.97); }
+#boot:disabled { background: #30363d; color: #8b949e; }
+.hint { font-size: 0.8rem; color: #6e7681; }
+.credit { font-size: 0.75rem; color: #565d66; margin-top: 18px; }
+.credit a { color: #58a6ff; text-decoration: none; }
+
+/* terminal view */
+#terminal-view { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+#status {
+  padding: 8px 14px; font-size: 0.85rem; color: #9da7b3;
+  background: #161b22; border-bottom: 1px solid #21262d;
+  min-height: 34px;
+}
+#status.ok { color: #3fb950; }
+#status.err { color: #f85149; }
+#terminal-wrap { flex: 1; min-height: 0; padding: 6px; background: #0d1117; }
+#terminal { height: 100%; }
+#chips {
+  display: flex; gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  overflow-x: auto; background: #161b22; border-top: 1px solid #21262d;
+  -webkit-overflow-scrolling: touch;
+}
+#chips button {
+  flex: 0 0 auto;
+  font-family: ui-monospace, monospace; font-size: 0.85rem;
+  padding: 10px 16px;
+  border: 1px solid #30363d; border-radius: 999px;
+  background: #21262d; color: #c9d1d9;
+  cursor: pointer; touch-action: manipulation;
+}
+#chips button:active { background: #2ea44f; color: #fff; }
